@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>TechZone GT — Premium Dark Edition</title>
+<!-- Fuente moderna de alta legibilidad -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+
+  --bg-primary:   #0b0f19;       
+  --bg-secondary: #111827;       
+  --bg-tertiary:  #1f2937;      
+  --text-main:    #f8fafc;      
+  --text-muted:   #94a3b8;      
+  --brand-color:  #3b82f6;       
+  --brand-hover:  #2563eb;       
+  --border-light: rgba(255, 255, 255, 0.06); 
+  
+  --font-stack:   'Inter', sans-serif;
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); 
+  --transition-fast:   all 0.2s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+.client-mon { 
+  font-size: 28px; 
+  margin-bottom: 6px; 
+  height: 50px;         /* Altura Maxima para el logo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Evitamos que la imagen salga del cuadro*/
+.client-real-logo {
+  max-width: 80%;       
+  max-height: 100%;    
+  object-fit: contain;  
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-stack);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== BARRA DE ANUNCIOS ===== */
+.marquee-bar {
+  background: #020617;
+  padding: 10px 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 100;
+  border-bottom: 1px solid var(--border-light);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: scrollLeft 35s linear infinite;
+}
+.marquee-track span {
+  font-size: 11px;
+  color: #64748b;
+  padding: 0 40px;
+  white-space: nowrap;
+  letter-spacing: .05em;
+}
+.marquee-track span.hi { color: var(--brand-color); font-weight: 600; }
+@keyframes scrollLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ===== NAVEGACIÓN MODERNA FLOTANTE ===== */
+nav {
+  position: sticky; top: 0; z-index: 999;
+  background: rgba(11, 15, 25, 0.75);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  height: 70px;
+  transition: var(--transition-smooth);
+}
+.nav-logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+.nav-logo span.dot { color: var(--brand-color); }
+.nav-links { display: flex; list-style: none; gap: 28px; }
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  position: relative;
+  padding: 4px 0;
+  transition: var(--transition-fast);
+}
+.nav-links a:hover { color: var(--text-main); }
+/* Animación de línea inferior en el menú */
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1.5px;
+  background: var(--brand-color); transition: var(--transition-fast);
+}
+.nav-links a:hover::after { width: 100%; }
+
+/* ===== HERO SECCIÓN ANIMADA ===== */
+#hero {
+  position: relative;
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 30%, rgba(59,130,246,0.08) 0%, transparent 60%);
+  padding: 40px;
+  border-bottom: 1px solid var(--border-light);
+  overflow: hidden;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center;
+  max-width: 750px;
+  animation: heroReveal 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+@keyframes heroReveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow {
+  font-size: 12px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--brand-color);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.hero-title {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.hero-title span.accent {
+  color: transparent;
+  background: linear-gradient(to right, #60a5fa, #2563eb);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.hero-tagline {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin-top: 24px;
+  line-height: 1.6;
+}
+.hero-cta { display: flex; gap: 14px; justify-content: center; margin-top: 36px; }
+
+/* BOTONES CON INTERACCIONES */
+.btn-modern {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 28px;
+  text-decoration: none;
+  transition: var(--transition-fast);
+  cursor: pointer;
+  border-radius: 6px;
+}
+.btn-modern.primary {
+  background: var(--brand-color);
+  color: #ffffff;
+  border: 1px solid var(--brand-color);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.2);
+}
+.btn-modern.primary:hover {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+.btn-modern.outline {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.btn-modern.outline:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: var(--text-main);
+  transform: translateY(-2px);
+}
+
+/* ===== CONTENEDORES DE SECCIÓN ===== */
+.section-wrapper { position: relative; padding: 90px 0; }
+.section-wrapper.bg-alt { background: var(--bg-secondary); }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+
+.section-head { text-align: center; margin-bottom: 50px; }
+.section-tag { font-size: 11px; color: var(--brand-color); letter-spacing: .15em; font-weight: 700; text-transform: uppercase; }
+.section-title { font-size: 32px; font-weight: 700; color: var(--text-main); margin-top: 6px; letter-spacing: -0.02em; }
+
+/* ===== QUIÉNES SOMOS ===== */
+.about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 50px; align-items: center; }
+.img-frame {
+  background: var(--bg-secondary); padding: 8px; border: 1px solid var(--border-light); border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: var(--transition-smooth);
+}
+.img-frame:hover { transform: scale(1.02); border-color: rgba(59,130,246,0.3); }
+.img-frame img { width: 100%; border-radius: 6px; filter: grayscale(20%); }
+.student-badge { display: inline-block; font-size: 11px; font-weight: 600; color: var(--brand-color); background: rgba(59,130,246,0.1); padding: 4px 12px; margin-bottom: 16px; border-radius: 4px; }
+.about-name { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+.about-role { font-size: 14px; color: var(--text-muted); font-weight: 500; margin-bottom: 20px; }
+.about-text p { font-size: 14px; line-height: 1.7; color: var(--text-muted); margin-bottom: 16px; }
+.stat-row { display: flex; gap: 16px; margin-top: 28px; }
+.stat-item { flex: 1; text-align: center; padding: 16px; background: var(--bg-primary); border: 1px solid var(--border-light); border-radius: 6px; transition: var(--transition-fast); }
+.stat-item:hover { border-color: var(--brand-color); }
+.stat-num { font-size: 24px; font-weight: 700; color: var(--text-main); }
+.stat-lbl { font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
+
+/* ===== MISIÓN Y VISIÓN ===== */
+.mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.mv-panel {
+  background: var(--bg-secondary); border: 1px solid var(--border-light); padding: 36px; border-radius: 8px;
+  transition: var(--transition-smooth);
+}
+.mv-panel:hover { border-color: rgba(59,130,246,0.3); transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.mv-panel h3 { font-size: 12px; color: var(--brand-color); letter-spacing: .05em; margin-bottom: 12px; text-transform: uppercase; }
+.mv-panel h2 { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
+.mv-panel p { font-size: 14px; line-height: 1.6; color: var(--text-muted); }
+.values-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; justify-content: center; }
+.value-tag { font-size: 12px; font-weight: 500; color: var(--text-main); background: var(--bg-secondary); border: 1px solid var(--border-light); padding: 6px 16px; border-radius: 6px; }
+
+/* ===== CATÁLOGO DE PRODUCTOS (ANIMACIÓN DE CARGA) ===== */
+.filter-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 36px; }
+.flt {
+  font-size: 12px; font-weight: 500; color: var(--text-muted); background: transparent; 
+  border: 1px solid transparent; padding: 8px 16px; cursor: pointer; border-radius: 6px; transition: var(--transition-fast);
+}
+.flt.on, .flt:hover { color: #ffffff; background: var(--brand-color); }
+
+.prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; }
+
+/* Tarjeta de Producto con Efecto */
+.prod-card {
+  background: var(--bg-secondary); border: 1px solid var(--border-light); border-radius: 8px;
+  padding: 16px; transition: var(--transition-smooth); display: flex; flex-direction: column;
+  animation: gridEntrance 0.5s ease cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+.prod-card:hover { 
+  border-color: rgba(59,130,246,0.5); 
+  box-shadow: 0 12px 30px rgba(0,0,0,0.4), 0 0 1px rgba(59,130,246,0.3); 
+  transform: translateY(-5px); 
+}
+@keyframes gridEntrance {
+  from { opacity: 0; transform: scale(0.97) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.prod-img-box {
+  aspect-ratio: 1; 
+  background: var(--bg-primary); 
+  border-radius: 6px;
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  overflow: hidden; 
+}
+
+
+.prod-real-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* <-- Expande y llena la caja sin dañar la imagen */
+  transition: var(--transition-smooth);
+}
+
+.prov-real-logo {
+  max-width: 100%;  
+  max-height: 100%; 
+  object-fit: contain; /* 3. Evita que la foto se estire o se ponga borrosa al encogerse */
+}
+
+.prod-img-box {
+  aspect-ratio: 1.2; background: var(--bg-primary); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center; font-size: 36px; position: relative;
+  border: 1px solid rgba(255,255,255,0.02);
+}
+.prod-badge { position: absolute; top: 8px; right: 8px; background: var(--brand-color); color: #ffffff; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+.prod-body { padding: 14px 2px 2px; flex-grow: 1; display: flex; flex-direction: column; }
+.prod-cat { font-size: 10px; color: var(--brand-color); letter-spacing: .05em; text-transform: uppercase; font-weight: 600; }
+.prod-name { font-size: 15px; font-weight: 600; color: var(--text-main); margin: 4px 0 2px; }
+.prod-brand { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+.prod-price { font-size: 16px; font-weight: 700; color: var(--text-main); margin-top: auto; }
+.prod-price-label { font-size: 11px; color: var(--text-muted); font-weight: 400; margin-left: 4px; }
+
+.prod-btn-add {
+  width: 100%; margin-top: 14px; font-size: 12px; font-weight: 600;
+  background: var(--bg-tertiary); border: 1px solid transparent; color: var(--text-main);
+  padding: 10px; border-radius: 6px; cursor: pointer; transition: var(--transition-fast);
+}
+.prod-btn-add:hover { background: var(--brand-color); color: #ffffff; transform: scale(1.02); }
+
+/* ===== GALERÍA / SLIDER ===== */
+.slider-container { position: relative; max-width: 800px; margin: 40px auto 0; overflow: hidden; border-radius: 8px; border: 1px solid var(--border-light); }
+.slide { display: none; background: var(--bg-secondary); aspect-ratio: 16/7; align-items: center; justify-content: center; flex-direction: column; gap: 10px; text-align: center; padding: 24px; }
+.slide.on { display: flex; animation: slideFade 0.6s ease; }
+@keyframes slideFade { from { opacity: 0; transform: scale(1.02); } to { opacity: 1; transform: scale(1); } }
+.slide-emoji { font-size: 44px; }
+.slide-label { font-size: 16px; font-weight: 600; color: var(--text-main); }
+.slider-nav { display: flex; gap: 6px; justify-content: center; margin-top: 16px; }
+.slider-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--bg-tertiary); border: none; cursor: pointer; padding: 0; transition: var(--transition-fast); }
+.slider-dot.on { background: var(--brand-color); transform: scale(1.3); }
+
+/* ===== PROVEEDORES Y CLIENTES ===== */
+.prov-grid, .clients-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.prov-card, .client-card { background: var(--bg-secondary); border: 1px solid var(--border-light); padding: 24px 16px; border-radius: 8px; text-align: center; transition: var(--transition-smooth); }
+.prov-card:hover, .client-card:hover { border-color: rgba(59,130,246,0.3); transform: translateY(-3px); }
+.prov-mon, .client-mon { font-size: 28px; margin-bottom: 6px; }
+.prov-name, .client-name { font-size: 15px; font-weight: 600; }
+.prov-type, .client-type { font-size: 12px; color: var(--text-muted); }
+.client-since { font-size: 11px; color: var(--brand-color); font-weight: 500; margin-top: 4px; }
+
+/* ===== SECCIÓN CONTACTO ===== */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.form-group { margin-bottom: 18px; }
+.form-label { font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 6px; }
+.form-input, .form-textarea { width: 100%; background: var(--bg-secondary); border: 1px solid var(--border-light); color: var(--text-main); font-family: var(--font-stack); font-size: 13px; padding: 12px; border-radius: 6px; outline: none; transition: var(--transition-fast); }
+.form-input:focus, .form-textarea:focus { border-color: var(--brand-color); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); background: var(--bg-tertiary); }
+.form-textarea { height: 110px; resize: none; }
+.info-line { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border-light); }
+.info-lbl { font-size: 11px; color: var(--brand-color); font-weight: 600; text-transform: uppercase; }
+.info-val { font-size: 13px; color: var(--text-main); }
+.map-box { margin-top: 20px; border: 1px solid var(--border-light); height: 120px; background: var(--bg-secondary); border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.social-row { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+.soc-btn { font-size: 12px; font-weight: 500; text-decoration: none; color: var(--text-main); border: 1px solid var(--border-light); padding: 8px 14px; border-radius: 6px; transition: var(--transition-fast); background: var(--bg-secondary); }
+.soc-btn:hover { color: #ffffff; background: var(--brand-color); border-color: var(--brand-color); }
+
+/* ===== WIDGET DE AUDIO FLOTANTE ===== */
+.music-float { position: fixed; bottom: 24px; right: 24px; background: var(--bg-secondary); border: 1px solid var(--border-light); border-radius: 30px; padding: 10px 18px; display: flex; align-items: center; gap: 8px; z-index: 500; cursor: pointer; font-size: 11px; font-weight: 600; color: var(--text-main); transition: var(--transition-fast); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+.music-float:hover { border-color: var(--brand-color); transform: scale(1.02); }
+.music-waves { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+.mw { width: 2px; background: var(--brand-color); height: 3px; }
+.music-float.playing .mw:nth-child(1) { animation: mwave .5s ease infinite; }
+.music-float.playing .mw:nth-child(2) { animation: mwave .5s .15s ease infinite; }
+.music-float.playing .mw:nth-child(3) { animation: mwave .5s .3s ease infinite; }
+@keyframes mwave { 0%,100%{height:3px}50%{height:12px} }
+
+/* ===== NOTIFICACIONES CON REBOTE ELÁSTICO ===== */
+.notif { 
+  position: fixed; top: 85px; right: 24px; background: var(--bg-secondary); border-left: 4px solid var(--brand-color); 
+  padding: 14px 20px; font-size: 13px; font-weight: 500; border-radius: 0 6px 6px 0; color: var(--text-main); 
+  z-index: 9999; box-shadow: 0 20px 40px rgba(0,0,0,0.5); border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light); border-right: 1px solid var(--border-light);
+  animation: elasticSlide 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both; 
+}
+@keyframes elasticSlide { 
+  from { opacity: 0; transform: translateX(30px) scale(0.95); } 
+  to { opacity: 1; transform: translateX(0) scale(1); } 
+}
+
+/* ===== PIE DE PÁGINA OPERATIVO ===== */
+footer { background: #070a12; border-top: 1px solid var(--border-light); padding: 60px 0 40px; }
+.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--border-light); }
+.footer-logo { font-size: 20px; font-weight: 700; color: var(--text-main); }
+.footer-logo span { color: var(--brand-color); }
+.footer-brand p { font-size: 13px; line-height: 1.6; color: var(--text-muted); margin-top: 10px; }
+.footer-col h4 { font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-main); margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: var(--transition-fast); }
+.footer-col ul li a:hover { color: var(--text-main); }
+.footer-bottom { padding-top: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+.umg-name { font-size: 13px; font-weight: 600; color: var(--text-main); }
+.umg-lema { font-size: 12px; color: var(--text-muted); font-style: italic; margin-top: 2px; }
+.footer-copy { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+.footer-social { display: flex; gap: 8px; }
+.f-soc { width: 32px; height: 32px; border: 1px solid var(--border-light); border-radius: 6px; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: var(--transition-fast); background: var(--bg-secondary); }
+.f-soc:hover { background: var(--bg-tertiary); border-color: var(--brand-color); }
+
+@media (max-width: 800px) {
+  .about-grid, .mv-grid, .contact-grid, .footer-top { grid-template-columns: 1fr; gap: 32px; }
+  .nav-links { display: none; }
+  nav { padding: 0 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track" id="mTrack">
+    <span>CÓDIGO: <span class="hi">0900-26-9758</span> &nbsp;|&nbsp; ESTUDIANTE: <span class="hi">Aldair Alejandro Gonzalez Araujo</span></span>
+    <span>&nbsp;•&nbsp; COMPONENTES Y ACCESORIOS PREMIUM &nbsp;•&nbsp;</span>
+    <span>🇬🇹 ENVÍOS A TODA GUATEMALA — TIENDA CENTRAL CIUDAD DE GUATEMALA</span>
+    <span>&nbsp;•&nbsp; CÓDIGO: <span class="hi">0900-26-958</span> &nbsp;|&nbsp; ESTUDIANTE: <span class="hi">Aldair Alejandro Gonzalez Araujo</span></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TechZone GT<span class="dot">.</span></div>
+  <ul class="nav-links">
+    <li><a href="#quienes">Quiénes Somos</a></li>
+    <li><a href="#mision">Misión & Visión</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#proveedores">Proveedores</a></li>
+    <li><a href="#clientes">Clientes</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Distribución Tecnológica Mayorista</p>
+    <h1 class="hero-title">Componentes de <span class="accent">Máxima Potencia</span></h1>
+    <p class="hero-tagline">Infraestructura informática avanzada, hardware crítico y periféricos de alto rendimiento para proyectos exigentes en toda Guatemala.</p>
+    <div class="hero-cta">
+      <a href="#productos" class="btn-modern primary">Explorar Stock</a>
+      <a href="#quienes" class="btn-modern outline">Línea Operativa</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUIENES SOMOS -->
+<div class="section-wrapper bg-alt" id="quienes">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Sección 01</span>
+      <h2 class="section-title">Quiénes Somos</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <div class="img-frame">
+          <img src="ImagenFormal.jpeg" alt="Carlos Pérez" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div style="display:none; aspect-ratio:3/4; background:var(--bg-primary); align-items:center; justify-content:center; font-size:48px;">👨‍💻</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <h2 class="about-name">Aldair Alejandro Gonzalez Araujo</h2>
+        <p class="about-role">Director de Desarrollo y Logística</p>
+        <p>Somos <strong>TechZone GT</strong>, la distribuidora especializada en hardware y soluciones de ingeniería informática más eficiente del mercado local. Atendemos requerimientos de integradores de sistemas y entornos profesionales desde 2018.</p>
+        <p>Garantizamos un control total en el suministro técnico, manteniendo alianzas estratégicas directas con fábricas de desarrollo global.</p>
+        <div class="stat-row">
+          <div class="stat-item"><div class="stat-num">7+</div><div class="stat-lbl">Años</div></div>
+          <div class="stat-item"><div class="stat-num">500+</div><div class="stat-lbl">Skus</div></div>
+          <div class="stat-item"><div class="stat-num">12K+</div><div class="stat-lbl">Aliados</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MISION VISION -->
+<div class="section-wrapper" id="mision">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Sección 02</span>
+      <h2 class="section-title">Filosofía Corporativa</h2>
+    </div>
+    <div class="mv-grid">
+      <div class="mv-panel">
+        <h3>Estrategia</h3>
+        <h2>Nuestra Misión</h2>
+        <p>Proveer hardware informático de última generación a corporaciones y usuarios finales, asegurando estándares globales de calidad y soporte preventivo constante.</p>
+      </div>
+      <div class="mv-panel">
+        <h3>Liderazgo</h3>
+        <h2>Nuestra Visión</h2>
+        <p>Consolidarnos como el principal hub de distribución tecnológica en la región, impulsando la transformación digital a través de canales de suministro transparentes.</p>
+      </div>
+    </div>
+    <div class="values-row">
+      <div class="value-tag">Innovación</div>
+      <div class="value-tag">Transparencia</div>
+      <div class="value-tag">Garantía Real</div>
+      <div class="value-tag">Soporte Técnico</div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTOS -->
+<div class="section-wrapper bg-alt" id="productos">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Sección 03</span>
+      <h2 class="section-title">Módulos en Stock</h2>
+    </div>
+    <div class="filter-row">
+      <button class="flt on" onclick="filterP('all',this)">Todos</button>
+      <button class="flt" onclick="filterP('cpu',this)">CPUs</button>
+      <button class="flt" onclick="filterP('gpu',this)">GPUs</button>
+      <button class="flt" onclick="filterP('ram',this)">Módulos RAM</button>
+      <button class="flt" onclick="filterP('acc',this)">Periféricos</button>
+    </div>
+    <div class="prod-grid" id="prodGrid"></div>
+
+    <!-- Slider Galería -->
+    <div style="margin-top:70px;">
+      <div class="slider-container" id="slider">
+        <div class="slide on"><div class="slide-emoji">🖥️</div><p class="slide-label">Paneles Profesionales IPS y OLED</p></div>
+        <div class="slide"><div class="slide-emoji">🎮</div><p class="slide-label">Periféricos Ópticos de Alta Frecuencia</p></div>
+        <div class="slide"><div class="slide-emoji">🔧</div><p class="slide-label">Almacenamiento Corporativo Solido NVMe</p></div>
+      </div>
+      <div class="slider-nav" id="sliderNav"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROVEEDORES -->
+<div class="section-wrapper" id="proveedores">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Sección 04</span>
+      <h2 class="section-title">Marcas Asociadas</h2>
+    </div>
+    <div class="prov-grid" id="provGrid"></div>
+  </div>
+</div>
+
+<!-- CLIENTES -->
+<div class="section-wrapper bg-alt" id="clientes">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Sección 05</span>
+      <h2 class="section-title">Entidades Vinculadas</h2>
+    </div>
+    <div class="clients-grid" id="clientsGrid"></div>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<div class="section-wrapper" id="contacto">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Sección 06</span>
+      <h2 class="section-title">Canal de Contacto</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="form-group">
+          <label class="form-label">Nombre Completo</label>
+          <input class="form-input" type="text" placeholder="Ej. Ing. René Fuentes"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Correo Institucional</label>
+          <input class="form-input" type="email" placeholder="nombre@corporacion.com"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Especificación de Solicitud</label>
+          <textarea class="form-textarea" placeholder="Describa detalladamente el lote o pieza requerida..."></textarea>
+        </div>
+        <button class="btn-modern primary" onclick="sendForm()" style="width:100%;">Procesar Formulario</button>
+        <p id="formOk" style="font-size:13px;color:var(--brand-color);font-weight:500;margin-top:10px;display:none;">✓ Formulario validado. Datos preparados para transmisión.</p>
+      </div>
+      <div>
+        <div class="info-line">
+          <div><div class="info-lbl">Oficinas Centrales</div><div class="info-val">5a Avenida 13-85, Zona 10, Ciudad de Guatemala</div></div>
+        </div>
+        <div class="info-line">
+          <div><div class="info-lbl">PBX Soporte</div><div class="info-val">+502 38540131</div></div>
+        </div>
+        <div class="info-line">
+          <div><div class="info-lbl">Área Comercial</div><div class="info-val">ventas@techzonegt.com</div></div>
+        </div>
+        <div class="map-box">
+          <p style="font-size:13px; font-weight:600; color:var(--text-main);">Centro Logístico TechZone</p>
+          <p style="font-size:12px;color:var(--text-muted);">Complejo Empresarial Guatemala</p>
+        </div>
+        <div class="social-row">
+          <a href="https://www.linkedin.com/feed/" class="soc-btn">Corporate LinkedIn</a>
+          <a href="https://www.instagram.com/aldair_gonzalez13/?hl=es" class="soc-btn">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">TechZone<span>.</span></div>
+        <p>Líderes en importación y despliegue de componentes críticos para computación y servidores.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Estructura</h4>
+        <ul>
+          <li><a href="#quienes">Dirección Logística</a></li>
+          <li><a href="#productos">Inventario</a></li>
+          <li><a href="#contacto">Contacto Operativo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Operación Operativa</h4>
+        <ul>
+          <li><span style="font-size:13px; color:var(--text-muted);">Lunes a Viernes: 08:00 – 18:00</span></li>
+          <li><span style="font-size:13px; color:var(--text-muted);">Sábados Activos: 09:00 – 15:00</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>
+        <div class="umg-name">🎓 Universidad Mariano Gálvez de Guatemala</div>
+        <div class="umg-lema">"Conoceréis la verdad y la verdad os hará libres"</div>
+        <div class="footer-copy">© 2025 TechZone GT · Aldair Alejandro González Araujo · 0900-26-9758 · Ingeniería en Sistemas · UMG</div>
+      </div>
+      <div class="footer-social">
+        <a class="f-soc" href="#">🖥️</a>
+        <a class="f-soc" href="#">🔒</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- AUDIO WIDGET -->
+<audio id="bgAudio" loop>
+  <source src="musicaFondo.mp3" type="audio/mpeg"/>
+</audio>
+<div class="music-float" id="musicWidget" onclick="toggleMusic()">
+  <span id="musicTxt">Frecuencia de Fondo</span>
+  <div class="music-waves"><div class="mw"></div><div class="mw"></div><div class="mw"></div></div>
+</div>
+
+<script>
+
+const products = [
+  { n:"Ryzen 9 9950X",     brand:"AMD",     cat:"cpu", price:4250,  e:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaREXYpA5Lh_LJxM7CcyeR68mwAjFTuHYd9Q&s", badge:"Nuevo" },
+  { n:"Core i9-14900K",    brand:"Intel",   cat:"cpu", price:3800,  e:"https://cdn.kemik.gt/2025/03/BX8071514900K-INTEL-1200X200-1.jpg", badge:"Top Ventas" },
+  { n:"RTX 5090 24GB",     brand:"NVIDIA",  cat:"gpu", price:18500, e:"https://img.pacifiko.com/PROD/resize/1/500x500/OTEwYjI0Zj.jpg", badge:"Mucha Demanda" },
+  { n:"RX 9700 XT 16GB",   brand:"AMD",     cat:"gpu", price:7200,  e:"https://images.pcel.com/1600/Hardware-Tarjetas-de-Video-Gigabyte-GV-R9070XTGAMING-OC-16GD-533080-M6FHebppS96A4MTK.jpg", badge:null },
+  { n:"DDR5 32GB 6400MHz", brand:"G.Skill", cat:"ram", price:1450,  e:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz06poeFjsVvUIQ77ryL9_fGLLAPbgOq1dMA&s", badge:null  },
+  { n:"Teclado Mecánico K95",   brand:"Corsair", cat:"acc", price:1250, e:"https://cdn.kemik.gt/2022/09/CH-9127414-NA-Corsair-1200x1200-3-2-526x526.jpg", badge:null  },
+  { n:"Mouse DeathAdder V3",    brand:"Razer",   cat:"acc", price:850,  e:"https://img.pacifiko.com/PROD/resize/1/500x500/ZDBlNzMyYz_1.png", badge:"Top Ventas" },
+  { n:"Monitor OLED 27\"",      brand:"LG",      cat:"acc", price:6800, e:"https://img.pacifiko.com/PROD/resize/1/500x500/ODMzNGZhMD.jpg", badge:"Gama Profesional" }
+];
+
+const providers = [
+  { n:"ASUS",      mon:"https://press.asus.com/assets/w_640,h_640/03fec629-24db-4c58-91e9-e6609c2348e1/ROG%20landscape%20logo_red.png", type:"Motherboards · GPUs · Monitores", flag:"🇹🇼" },
+  { n:"MSI",       mon:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJr6nmr5mMIp5Y9z-2B5XvQHniTCWptYAudw&s", type:"GPUs · Laptops · Periféricos",    flag:"🇹🇼" },
+  { n:"CORSAIR",   mon:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbyBdlzH8J3mkUVrRKrUoiEowJ-9Bvq-oIsQ&s", type:"RAM · Coolers · Fuentes",         flag:"🇺🇸" },
+  { n:"SAMSUNG",   mon:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3w_S9YtX6dFRNDn3MbACsYZjWiybOA44Ucw&s", type:"SSDs · Monitores · RAM",          flag:"🇰🇷" },
+  { n:"LOGITECH",  mon:"https://static.vecteezy.com/system/resources/previews/067/941/732/non_2x/logitech-logo-rounded-hd-free-png.png", type:"Mouse · Teclados · Webcams",      flag:"🇨🇭" },
+  { n:"SEAGATE",   mon:"https://www.seagate.com/content/dam/seagate/assets/stories/media-assets/company-logos/seagate_2c_stacked_neg.jpg", type:"HDDs · SSDs Externos",             flag:"🇺🇸" },
+  { n:"DEEPCOOL",  mon:"https://images.crunchbase.com/image/upload/c_pad,h_256,w_256,f_auto,q_auto:eco,dpr_1/l6q1irexknmhuo59h6fy?ik-sanitizeSvg=true", type:"Coolers · Gabinetes · Fuentes",   flag:"🇨🇳" },
+  { n:"KINGSTON",  mon:"https://logodownload.org/wp-content/uploads/2014/09/kingston-logo-5.png", type:"RAM · USB · SSD",                  flag:"🇺🇸" },
+];
+
+const clients = [
+  { n:"Universidad del Valle", t:"Educación Avanzada",       i:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Escudo_de_la_universidad_Mariano_G%C3%A1lvez_Guatemala.svg/250px-Escudo_de_la_universidad_Mariano_G%C3%A1lvez_Guatemala.svg.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=thumbnail", s:"Socio desde 2019" },
+  { n:"Banco Industrial GT",   t:"Entidad Financiera",       i:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSntHGgQ0J9zhztvB2VUbo8MesWIDQuB-l7QQ&s", s:"Socio desde 2020" },
+  { n:"Telgua S.A.",           t:"Redes de Telecomunicación", i:"https://hse.com.gt/wp-content/uploads/2017/06/Logo-Telgua-480x360.png", s:"Socio desde 2018" },
+  { n:"Tigo Guatemala",   t:"Telecomunicaciones & Conectividad",   i:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnv5vTup_3pRl_etOebYBklc56EW1ybDqzcw&s", s:"Desde 2021" }
+];
+
+function renderProds(cat) {
+  const g = document.getElementById('prodGrid');
+  const list = cat === 'all' ? products : products.filter(p => p.cat === cat);
+  
+  g.innerHTML = list.map((p, index) => `
+    <div class="prod-card" style="animation-delay: ${index * 0.04}s">
+      <div class="prod-img-box">
+        <!-- Reemplazo del emoji por la etiqueta IMG con clase específica -->
+        <img src="${p.e}" alt="${p.n}" class="prod-real-img" onerror="this.src='https://placehold.co/400x300/111827/ffffff?text=TechZone'"/>
+        ${p.badge ? `<div class="prod-badge">${p.badge}</div>` : ''}
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">${p.cat.toUpperCase()}</div>
+        <div class="prod-name">${p.n}</div>
+        <div class="prod-brand">${p.brand}</div>
+        <div class="prod-price">Q ${p.price.toLocaleString()}<span class="prod-price-label">GTQ</span></div>
+        <button class="prod-btn-add" onclick="addCart('${p.n}')">Registrar Pedido</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterP(cat, btn) {
+  document.querySelectorAll('.flt').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  renderProds(cat);
+}
+renderProds('all');
+
+function addCart(name) {
+  const d = document.createElement('div');
+  d.className = 'notif';
+  d.textContent = '✓ Unidad [' + name + '] indexada a cotización temporal.';
+  document.body.appendChild(d);
+  setTimeout(() => {
+    d.style.animation = 'elasticSlide 0.3s ease reverse forwards';
+    setTimeout(() => d.remove(), 300);
+  }, 2500);
+}
+
+/* ---- PROVIDERS ---- */
+document.getElementById('provGrid').innerHTML = providers.map(p => {
+
+  const esImagen = p.mon.startsWith('http');
+  
+  const contenidoVisual = esImagen 
+    ? `<img src="${p.mon}" alt="${p.n}" class="prov-real-logo">` 
+    : p.mon;
+
+  return `
+    <div class="prov-card">
+      <div class="prov-mon prov-real-logo ">${contenidoVisual}</div>
+      <div class="prov-name">${p.n}</div>
+      <div class="prov-type">${p.type}</div>
+      <div class="prov-flag">${p.flag}</div>
+    </div>
+  `;
+}).join('');
+
+/* ---- CLIENTS ---- */
+document.getElementById('clientsGrid').innerHTML = clients.map(c => {
+
+  const esImagen = c.i.startsWith('http');
+  
+  const contenidoVisual = esImagen 
+    ? `<img src="${c.i}" alt="${c.n}" class="client-real-logo">` 
+    : c.i;
+
+  return `
+    <div class="client-card">
+      <div class="client-mon">${contenidoVisual}</div>
+      <div class="client-name">${c.n}</div>
+      <div class="client-type">${c.t}</div>
+      <div class="client-since">${c.s}</div>
+    </div>
+  `;
+}).join('');
+/* CAROUSEL CON TRANSICIÓN LIMPIA */
+const slides = document.querySelectorAll('.slide');
+const navDots = document.getElementById('sliderNav');
+let cur = 0;
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'slider-dot' + (i === 0 ? ' on' : '');
+  d.onclick = () => goSlide(i);
+  navDots.appendChild(d);
+});
+function goSlide(n) {
+  slides[cur].classList.remove('on');
+  navDots.children[cur].classList.remove('on');
+  cur = n;
+  slides[cur].classList.add('on');
+  navDots.children[cur].classList.add('on');
+}
+setInterval(() => goSlide((cur + 1) % slides.length), 4000);
+
+/* CONTROL AUDIO AMBIENTAL */
+const audio = document.getElementById('bgAudio');
+const widget = document.getElementById('musicWidget');
+audio.volume = 0.05;
+let playing = false;
+function toggleMusic() {
+  if (playing) {
+    audio.pause(); widget.classList.remove('playing'); playing = false;
+  } else {
+    audio.play().catch(()=>{}); widget.classList.add('playing'); playing = true;
+  }
+}
+document.body.addEventListener('click', function ao() {
+  if (!playing) toggleMusic();
+  document.body.removeEventListener('click', ao);
+}, { once: true });
+
+function sendForm() {
+  const ok = document.getElementById('formOk');
+  ok.style.display = 'block';
+  setTimeout(() => ok.style.display = 'none', 3500);
+}
+
+function showVideoNote() {
+  const d = document.createElement('div');
+  d.className = 'notif';
+  d.textContent = '▶ Inicializando canal de video en búfer local.';
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 2500);
+}
+</script>
+</body>
+</html>
